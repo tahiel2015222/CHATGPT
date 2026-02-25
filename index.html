@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Shift: IA Watch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div><strong>Noche:</strong> <span id="night">1</span></div>
+      <div><strong>Hora:</strong> <span id="hour">12 AM</span></div>
+      <div><strong>Energía:</strong> <span id="power">100</span>%</div>
+      <div><strong>Estado:</strong> <span id="status">Supervive hasta las 6 AM</span></div>
+    </header>
+
+    <section class="office" id="officeView">
+      <h1>Night Shift: IA Watch</h1>
+      <p>Observa cámaras, cierra puertas y administra la energía.</p>
+      <div class="doors">
+        <button id="leftDoorBtn" class="door-btn">Puerta Izquierda: ABIERTA</button>
+        <button id="rightDoorBtn" class="door-btn">Puerta Derecha: ABIERTA</button>
+      </div>
+      <button id="camsToggle" class="cams-toggle">Abrir Cámaras</button>
+    </section>
+    <section class="controls-help">
+      <h3>Controles</h3>
+      <ul>
+        <li><strong>Q</strong>: puerta izquierda</li>
+        <li><strong>E</strong>: puerta derecha</li>
+        <li><strong>Espacio</strong>: abrir/cerrar cámaras</li>
+        <li><strong>1-5</strong>: cambiar cámara (cuando estén abiertas)</li>
+      </ul>
+    </section>
+
+    <section class="cams hidden" id="camsPanel">
+      <div class="cams-header">
+        <h2>Cámaras</h2>
+        <span id="cameraLabel">CAM 1</span>
+      </div>
+      <div id="cameraFeed" class="camera-feed">Estática...</div>
+      <div class="cam-buttons" id="camButtons"></div>
+    </section>
+
+    <section class="log-wrap">
+      <h3>Registro</h3>
+      <ul id="log"></ul>
+    </section>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayText"></p>
+        <button id="restartBtn">Reiniciar Noche</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

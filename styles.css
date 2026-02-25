@@ -1,0 +1,135 @@
+:root {
+  --bg: #040404;
+  --panel: #101010;
+  --line: #2d2d2d;
+  --text: #d4ffd9;
+  --accent: #49ff82;
+  --danger: #ff4d4d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Consolas", "Courier New", monospace;
+  color: var(--text);
+  background: radial-gradient(circle at top, #111, var(--bg));
+}
+
+.game-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+
+.office, .cams, .log-wrap {
+  border: 1px solid var(--line);
+  background: #0a0a0a;
+  padding: 12px;
+}
+
+.office {
+  min-height: 240px;
+  background: linear-gradient(180deg, #111, #090909 70%);
+}
+
+.doors {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+button {
+  cursor: pointer;
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: #171717;
+  padding: 8px 10px;
+}
+
+button:hover { border-color: var(--accent); }
+button.door-closed { border-color: var(--danger); color: #ffd1d1; }
+
+.cams.hidden, .hidden { display: none; }
+
+.cams-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.camera-feed {
+  margin: 10px 0;
+  min-height: 140px;
+  padding: 10px;
+  border: 1px dashed #3f3f3f;
+  background: repeating-linear-gradient(
+    0deg,
+    #111,
+    #111 3px,
+    #0b0b0b 3px,
+    #0b0b0b 6px
+  );
+}
+
+.cam-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#log {
+  margin: 0;
+  padding-left: 18px;
+  min-height: 130px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.log-danger { color: #ff8b8b; }
+.log-good { color: #97ffa8; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.overlay-card {
+  width: min(500px, 92vw);
+  border: 1px solid var(--line);
+  background: #111;
+  padding: 18px;
+  text-align: center;
+}
+
+
+.controls-help {
+  border: 1px solid var(--line);
+  background: #0b0b0b;
+  padding: 10px 12px;
+}
+
+.controls-help h3 {
+  margin: 0 0 8px;
+}
+
+.controls-help ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
